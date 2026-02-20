@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Employee Payroll</h1>
+  
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <h2 style="color:rgb(34, 34, 118);margin:0;">Employee Details</h2>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <form method="GET" action="/search" style="display:flex; gap:10px;">
+        <input type="text" name="q" placeholder="Search employees..." 
+               style="padding:8px; border:1px solid #ccc; border-radius:4px;">
+        <button type="submit" 
+                style="background-color:#4CAF50; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">
+          Search
+        </button>
+      </form>
+      <a href="/add" 
+         style="background-color:#4CAF50; color:white; text-decoration:none; padding:8px 15px; border-radius:4px; font-weight:bold;">
+        + Add User
+      </a>
+    </div>
+  </div>
+
+
+  <table>
+    <tr>
+      <th>Name</th><th>Gender</th><th>Department</th><th>Salary</th><th>Start Date</th><th>Actions</th>
+    </tr>
+    <% employees.forEach(emp => { %>
+      <tr>
+        <td style="display:flex; align-items:center; gap:10px;">
+          <img src="/images/<%= emp.profileImage %>" class="profile-thumb">
+          <span><%= emp.name %></span>
+        </td>
+        <td><%= emp.gender %></td>
+        <td><%= emp.department %></td>
+        <td>₹<%= (emp.salary - emp.salary * 0.12).toFixed(2) %></td>
+        <td><%= emp.startDate %></td>
+        <td>
+           <a href="/edit/<%= emp.id %>" class="btn-submit">Edit</a> |
+          <form method="POST" action="/delete/<%= emp.id %>?_method=DELETE" style="display:inline;">
+  <button type="submit" class="btn-cancel">Delete</button>
+</form>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1771524177679,
+    "name": "arun",
+    "department": "Finance",
+    "salary": 12345,
+    "gender": "Male",
+    "startDate": "2026-02-06",
+    "profileImage": "img1.jpg"
+  },
+  {
+    "id": 1771524231647,
+    "name": "Mayank Yadav",
+    "department": "Engineer",
+    "salary": 150000,
+    "gender": "Male",
+    "startDate": "2026-02-19",
+    "profileImage": "img3.jpg"
+  }
+]

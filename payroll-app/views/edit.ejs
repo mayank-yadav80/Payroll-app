@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Employee</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Edit Employee</h1>
+  <form method="POST" action="/edit/<%= employee.id %>?_method=PATCH" class="form-container">
+    
+    <label>Name</label>
+    <input type="text" name="name" value="<%= employee.name %>" required>
+
+    <label>Profile Image</label>
+    <div class="profile-options">
+      <label><input type="radio" name="profileImage" value="img1.jpg" <%= employee.profileImage === 'img1.jpg' ? 'checked' : '' %>> <img src="/images/img1.jpg" alt="Profile 1" class="profile-thumb"></label>
+      <label><input type="radio" name="profileImage" value="img2.jpg" <%= employee.profileImage === 'img2.jpg' ? 'checked' : '' %>> <img src="/images/img2.jpg" alt="Profile 2" class="profile-thumb"></label>
+      <label><input type="radio" name="profileImage" value="img3.jpg" <%= employee.profileImage === 'img3.jpg' ? 'checked' : '' %>> <img src="/images/img3.jpg" alt="Profile 3" class="profile-thumb"></label>
+      <label><input type="radio" name="profileImage" value="img4.jpg" <%= employee.profileImage === 'img4.jpg' ? 'checked' : '' %>> <img src="/images/img4.jpg" alt="Profile 4" class="profile-thumb"></label>
+    </div>
+
+
+    <label>Department</label>
+    <select name="department" required>
+      <option value="HR" <%= employee.department === 'HR' ? 'selected' : '' %>>HR</option>
+      <option value="Sales" <%= employee.department === 'Sales' ? 'selected' : '' %>>Sales</option>
+      <option value="Finance" <%= employee.department === 'Finance' ? 'selected' : '' %>>Finance</option>
+      <option value="Engineer" <%= employee.department === 'Engineer' ? 'selected' : '' %>>Engineer</option>
+      <option value="Others" <%= employee.department === 'Others' ? 'selected' : '' %>>Others</option>
+    </select>
+
+    <label>Salary</label>
+    <input type="number" name="salary" value="<%= employee.salary %>" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+      <option value="Male" <%= employee.gender === 'Male' ? 'selected' : '' %>>Male</option>
+      <option value="Female" <%= employee.gender === 'Female' ? 'selected' : '' %>>Female</option>
+    </select>
+
+    <label>Start Date</label>
+    <input type="date" name="startDate" value="<%= employee.startDate %>" required>
+
+    
+    <div class="form-buttons">
+      <button type="submit" class="btn-submit">Update</button>
+      <a href="/" class="btn-cancel">Cancel</a>
+    </div>
+  </form>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Employee</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Employee Payroll Form</h1>
+  <form method="POST" action="/add" class="form-container">
+    <label>Name</label>
+    <input type="text" name="name" placeholder="Enter Name" required>
+
+    <label>Profile Image:</label>
+      <div class="profile-images">
+        <label><input type="radio" name="profileImage" value="img1.jpg" required> 
+          <img src="/images/img1.jpg" alt="Profile 1" class="profile-thumb">
+        </label>
+        <label><input type="radio" name="profileImage" value="img2.jpg"> 
+          <img src="/images/img2.jpg" alt="Profile 2" class="profile-thumb">
+        </label>
+        <label><input type="radio" name="profileImage" value="img3.jpg"> 
+          <img src="/images/img3.jpg" alt="Profile 3" class="profile-thumb">
+        </label>
+        <label><input type="radio" name="profileImage" value="img4.jpg"> 
+          <img src="/images/img4.jpg" alt="Profile 4" class="profile-thumb">
+        </label>
+      </div>
+
+       <label>Gender</label>
+    <select name="gender" required>
+      <option value="">Select Gender</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <label>Department</label>
+    <select name="department" required>
+      <option value="">Select Department</option>
+      <option value="HR">HR</option>
+      <option value="Sales">Sales</option>
+      <option value="Finance">Finance</option>
+      <option value="Engineer">Engineer</option>
+      <option value="Others">Others</option>
+    </select>
+
+    <label>Salary</label>
+    <input type="number" name="salary" placeholder="Enter Salary" required>
+
+
+    <label>Start Date</label>
+    <input type="date" name="startDate" required>
+
+
+    <div class="form-buttons">
+      <button type="submit" class="btn-submit">Submit</button>
+      <button type="reset" class="btn-reset">Reset</button>
+      <a href="/" class="btn-cancel">Cancel</a>
+    </div>
+  </form>
+</body>
+</html>
